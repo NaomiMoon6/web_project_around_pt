@@ -1,21 +1,17 @@
-import { openModal } from './utils.js';
-
 export class Card {
-  constructor(data, cardSelector, handleImageClick) {
+  constructor(data, cardSelector, handleCardClick) {
     this._name = data.name;
     this._link = data.link;
     this._cardSelector = cardSelector;
-    this._handleImageClick = handleImageClick;
+    this._handleCardClick = handleCardClick;
   }
 
   _getTemplate() {
-    const cardElement = document
+    return document
       .querySelector(this._cardSelector)
       .content
       .querySelector(".card")
       .cloneNode(true);
-
-    return cardElement;
   }
 
   _setEventListeners() {
@@ -28,7 +24,7 @@ export class Card {
     });
 
     this._cardImage.addEventListener("click", () => {
-      this._handleImageClick(this._name, this._link);
+      this._handleCardClick(this._name, this._link);
     });
   }
 
@@ -43,15 +39,15 @@ export class Card {
 
   generateCard() {
     this._element = this._getTemplate();
-    
+
     this._cardImage = this._element.querySelector(".card__image");
     this._cardTitle = this._element.querySelector(".card__title");
     this._likeButton = this._element.querySelector(".card__like-button");
     this._deleteButton = this._element.querySelector(".card__delete-button");
 
-    this._cardImage.src = this._link || "images/placeholder.jpg";
+    this._cardImage.src = this._link;
     this._cardImage.alt = this._name;
-    this._cardTitle.textContent = this._name || "Lugar sem nome";
+    this._cardTitle.textContent = this._name;
 
     this._setEventListeners();
 
