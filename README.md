@@ -1,5 +1,5 @@
-# Around The U.S. 
-> **Projetos 8, 9, 10 e 11** do bootcamp de Desenvolvedor Web da **TripleTen**
+# Around The U.S.
+> **Projetos 8 ao 12** do bootcamp de Desenvolvedor Web da **TripleTen.**
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -9,120 +9,173 @@
 
 ### 📌 Sobre o Projeto
 
-O **Around The U.S.** é uma aplicação web interativa e responsiva voltada para o compartilhamento de fotos de viagens e locais favoritos. 
+O **Around The U.S.** é uma aplicação web interativa e responsiva voltada para o compartilhamento de fotos de viagens e locais favoritos.
 
-Nas etapas 8 e 9 do desenvolvimento, a aplicação ganhou vida interativa completa com **JavaScript (ES6+)**. Além da manipulação dinâmica do DOM (renderização, adição, exclusão de cartões e zoom de imagens), o projeto agora conta com **validação nativa de formulários em tempo real** e **melhorias de acessibilidade e experiência do usuário (UX)** no fechamento de pop-ups.
+Ao longo dos sprints, o projeto evoluiu de uma página estática para uma aplicação completa: manipulação dinâmica do DOM, validação de formulários, arquitetura orientada a objetos e, no Sprint 12, **integração com um servidor real através de requisições assíncronas (API REST)**.
 
-## 🚀 Funcionalidades
+## 🚀 Aprendizados
 
 ### 📸 Cartões e Manipulação do DOM (Projeto 8)
-- **Renderização Dinâmica:** Os cartões são gerados dinamicamente a partir de um array de dados inicial e de um elemento `<template>` HTML.
-- **Adição de Novos Locais:** Formulário interativo para inserção de novos cartões personalizados que aparecem no início da página.
-- **Interatividade:** Botões de curtir em formato de coração com alternância de estado e botão de lixeira para remoção direta do DOM.
+- **Renderização Dinâmica:** Os cartões são gerados dinamicamente a partir de um array de dados e de um elemento `<template>` HTML.
+- **Adição de Novos Locais:** Formulário interativo para inserção de novos cartões personalizados.
+- **Interatividade:** Botões de curtir em formato de coração com alternância de estado e botão de lixeira para remoção de cartões.
 - **Zoom de Imagens:** Visualização ampliada de qualquer imagem em um pop-up dedicado ao clicar sobre ela.
 
 ---
 
 ### 🛡️ Validação de Formulários & UX (Projeto 9)
-- **Validação de Formulário em Tempo Real:** 
+- **Validação de Formulário em Tempo Real:**
   - **Editar Perfil:** OBRIGATÓRIO — Nome (2 a 40 caracteres) e Sobre Mim (2 a 200 caracteres).
   - **Novo Local:** OBRIGATÓRIO — Título (2 a 30 caracteres) e Link da Imagem (formato URL válido via `type="url"`).
 - **Mensagens de Erro Personalizadas:** Mensagens do navegador estilizadas com classes dedicadas (`.popup__error_visible`, `.popup__input_type_error`) abaixo de cada campo.
 - **Gerenciamento do Botão de Envio:** O botão "Salvar" ou "Criar" permanece desativado (`.popup__button_disabled`) enquanto os campos contiverem dados inválidos.
 - **Acessibilidade & UX no Fechamento de Modais:**
-  - Fechamento ao clicar na sobreposição (*overlay* / área externa ao modal).
+  - Fechamento ao clicar na sobreposição (*overlay*).
   - Fechamento ao pressionar a tecla **`Esc`**.
 
 ---
 
 ### 🗂️ Refatoração e Modularização (Projeto 10)
 
-- #### Programação Orientada a Objeto:
-
-  - Classe ```Card```: Responsável por criar os elementos dos cartões, gerenciar sua estrutura HTML e manipular eventos (curtir, deletar e expandir imagem).
-  - Classe ```FormValidator:``` Responsável por gerenciar a validação dinâmica dos campos dos formulários, controlar o estado do botão Submit e exibir mensagens de erro.
+- #### Programação Orientada a Objetos:
+  - Classe `Card`: Responsável por criar os elementos dos cartões, gerenciar sua estrutura HTML e manipular eventos (curtir, deletar e expandir imagem).
+  - Classe `FormValidator`: Responsável por gerenciar a validação dinâmica dos campos, controlar o estado do botão Submit e exibir mensagens de erro.
 
 - #### Arquitetura de Módulos (ES6 Modules):
-  - ```Card.js```: Contém a exportação da classe Card.
-  - ```FormValidator.js```: Contém a exportação da classe FormValidator.
-  - ```utils.js```: Armazena funções utilitárias para abertura, fechamento e manipuladores das janelas modais.
-  - ```index.js```: Ponto de entrada da aplicação, onde os módulos são importados e as instâncias das classes são inicializadas.
+  - `Card.js`: Exportação da classe `Card`.
+  - `FormValidator.js`: Exportação da classe `FormValidator`.
+  - `index.js`: Ponto de entrada da aplicação, onde os módulos são importados e as instâncias são inicializadas.
 
 ---
 
 ### 🏗️ Refatoração Avançada e Arquitetura OOP (Projeto 11)
 
-Nesta etapa, o projeto passou por uma profunda refatoração estrutural utilizando **Programação Orientada a Objetos (OOP)** e o princípio de **responsabilidade única**, organizando o código em classes independentes e reutilizáveis:
+Nesta etapa, o projeto passou por uma profunda refatoração estrutural utilizando **Programação Orientada a Objetos (OOP)** e o princípio de **responsabilidade única**:
 
 - #### Classe `Section`:
   - Responsável por renderizar uma lista de elementos no DOM.
-  - Recebe um array de dados (`items`) e uma função de callback (`renderer`) no construtor, além do seletor CSS do contêiner onde os elementos serão inseridos.
-  - Possui o método público `addItem()` para adicionar novos elementos DOM diretamente ao contêiner.
+  - Recebe um array de dados (`items`), uma função de callback (`renderer`) e o seletor CSS do contêiner.
+  - Possui o método público `addItem()` para adicionar novos elementos ao contêiner.
 
 - #### Classe `Popup`:
-  - Gerencia o comportamento genérico de abertura e fechamento de todas as janelas modais da aplicação.
-  - Implementa o método privado `_handleEscClose()` para fechar o pop-up ao pressionar a tecla **`Esc`**.
-  - Possui o método público `setEventListeners()` para gerenciar o fechamento através do ícone de clique e da área sombreada (*overlay*).
+  - Gerencia o comportamento genérico de abertura e fechamento de todos os modais.
+  - Implementa `_handleEscClose()` para fechar o pop-up com a tecla **`Esc`**.
+  - Possui `setEventListeners()` para o fechamento pelo ícone de fechar e pela área sombreada (*overlay*).
 
-- #### Classe `PopupWithImage` (Herança de `Popup`):
+- #### Classe `PopupWithImage` (herda de `Popup`):
   - Especializada no pop-up de zoom de imagens.
-  - Sobrescreve o método `open()` herdado para injetar dinamicamente o link da imagem (`src`), o texto alternativo e a legenda correspondente no modal.
+  - Sobrescreve `open()` para injetar dinamicamente o `src`, o texto alternativo e a legenda.
 
-- #### Classe `PopupWithForm` (Herança de `Popup`):
-  - Gerencia os modais de formulário (Editar Perfil e Novo Local).
-  - Possui o método privado `_getInputValues()` para coletar os dados de todos os campos de entrada.
-  - Modifica o método `setEventListeners()` para interceptar o evento de `submit` do formulário e estende o método `close()` para redefinir/limpar o formulário automaticamente ao fechá-lo.
+- #### Classe `PopupWithForm` (herda de `Popup`):
+  - Gerencia os modais de formulário.
+  - Possui `_getInputValues()` para coletar os dados dos campos.
+  - Intercepta o evento `submit` e estende `close()` para limpar o formulário ao fechar.
 
 - #### Classe `UserInfo`:
-  - Responsável por gerenciar e exibir as informações do perfil do usuário na interface.
-  - Contém o método `getUserInfo()` para resgatar os dados atuais da página e exibi-los no formulário, e o método `setUserInfo()` para atualizar a interface com as novas alterações salvas.
+  - Gerencia e exibe as informações do perfil do usuário.
+  - `getUserInfo()` resgata os dados atuais da página e `setUserInfo()` atualiza a interface.
 
-- #### Integração e Evolução da Classe `Card`:
-  - A classe `Card` foi conectada aos pop-ups recebendo a função `handleCardClick()` em seu construtor, permitindo acionar a abertura do pop-up de imagem de forma modularizada.
+---
+
+### 🌐 JavaScript Assíncrono e Integração com API (Projeto 12)
+
+Neste sprint, o site foi conectado ao servidor do projeto **"EUA Afora"**. Os dados de perfil e os cartões deixaram de ser estáticos e passaram a ser **carregados, criados, atualizados e excluídos no servidor**, com autenticação via token enviado no cabeçalho `authorization`.
+
+- #### Classe `Api`:
+  - Concentra **todas as requisições** ao servidor em métodos de uma única classe, configurada com `baseUrl` e `headers` pelo construtor.
+  - Método privado `_serverResponse()` verifica `res.ok` e rejeita a promessa com o status do erro quando o servidor responde com falha.
+  - Métodos disponíveis:
+
+    | Método | Requisição | Descrição |
+    |---|---|---|
+    | `getUserInfo()` | `GET /users/me` | Carrega nome, sobre e avatar do usuário |
+    | `setUserInfo()` | `PATCH /users/me` | Salva as alterações do perfil |
+    | `setUserAvatar()` | `PATCH /users/me/avatar` | Atualiza a foto de perfil |
+    | `getCards()` | `GET /cards` | Carrega os cartões iniciais |
+    | `addCard()` | `POST /cards` | Cria um novo cartão |
+    | `removeCard()` | `DELETE /cards/:cardId` | Exclui um cartão |
+    | `likeToggle()` | `PUT` / `DELETE /cards/:cardId/likes` | Adiciona ou remove a curtida |
+
+- #### Classe `PopupWithConfirmation` (herda de `Popup`):
+  - Pop-up de confirmação ("Tem certeza?") aberto ao clicar na lixeira.
+  - O cartão só é excluído se o usuário clicar em **"Sim"**.
+  - O método `handleSubmit()` recebe dinamicamente a ação a executar, e `renderLoading()` altera o texto do botão enquanto a requisição está em andamento ("Excluindo...").
+
+- #### Evolução da Classe `Card`:
+  - Passou a receber os dados do servidor (`_id`, `isLiked`, `owner`) e o `userId` do usuário logado.
+  - **O ícone de lixeira só aparece nos cartões criados pelo próprio usuário.**
+  - Novos métodos: `getId()`, `getLiked()`, `setLiked()` e `removeCard()`.
+  - O coração muda de cor conforme o estado `isLiked` retornado pelo servidor.
+
+- #### Funcionalidades implementadas:
+  - **Perfil carregado do servidor:** nome, descrição e avatar exibidos a partir da API.
+  - **Cartões carregados do servidor:** renderizados com a classe `Section`.
+  - **Edição de perfil:** dados salvos no servidor via `PATCH`.
+  - **Novo cartão:** criado no servidor via `POST` e exibido na página.
+  - **Curtir / descurtir:** sincronizado com o servidor via `PUT` e `DELETE`.
+  - **Exclusão de cartão:** com confirmação prévia via pop-up.
+  - **Atualização do avatar:** pop-up com formulário e ícone de edição exibido ao passar o mouse sobre a foto de perfil.
+
+- #### Tratamento de Erros:
+  - Toda requisição é tratada com `.then()` e `.catch()`.
+  - Erros do servidor e falhas de conexão são registrados no console.
+
+- #### Conceitos de JavaScript Assíncrono:
+  - **Promises** e encadeamento com `.then()`, `.catch()` e `.finally()`.
+  - **`fetch()`** com métodos HTTP `GET`, `POST`, `PUT`, `PATCH` e `DELETE`.
+  - Envio de cabeçalhos (`authorization` e `Content-Type`) e corpo em JSON (`JSON.stringify`).
+  - Verificação de respostas com `res.ok` e uso do painel **Rede** do DevTools para depuração.
 
 ## 🛠️ Tecnologias e Conceitos Utilizados
 
 - **HTML5**:
   - Marcação semântica e estruturada.
-  - Uso de elementos nativos como `<template>`.
-  - Atributos avançados de validação (`required`, `minlength`, `maxlength`, `type="url"`, `novalidate`).
+  - Elementos nativos como `<template>`.
+  - Atributos de validação (`required`, `minlength`, `maxlength`, `type="url"`, `novalidate`).
 
 - **CSS3**:
   - Layouts responsivos com **Flexbox** e **Grid Layout**.
-  - Posicionamento avançado (relativo, absoluto e fixo) para modais, sobreposições (*overlays*) e mensagens de erro.
+  - Posicionamento avançado (relativo, absoluto e fixo) para modais, *overlays* e mensagens de erro.
   - Estilização de estados interativos e desativados (`:disabled`, `:hover`, etc.).
 
 - **JavaScript (ES6+) & Programação Orientada a Objetos (OOP)**:
-  - **Classes e Instanciação**: Organização da lógica em classes independentes (`Card`, `FormValidator`, `Section`, `Popup`, `UserInfo`).
-  - **Pilares de OOP**: 
-    - **Herança**: Criação de classes especializadas (`PopupWithImage` e `PopupWithForm`) estendendo uma classe base (`Popup`).
-    - **Encapsulamento**: Separação clara de responsabilidades, métodos públicos e privados (como o controle de eventos e manipulação do DOM internos).
-  - **Módulos ES6**: Arquitetura modular utilizando `import` e `export` para separar responsabilidades entre arquivos (`Card.js`, `FormValidator.js`, `Popup.js`, etc.).
-  - **Manipulação Dinâmica do DOM**: Criação, renderização, adição, exclusão de elementos e controle interativo de cartões.
-  - **Gerenciamento de Eventos**: Escutadores avançados (`addEventListener`) para cliques, envio de formulários (`submit`), digitação (`input`) e eventos de teclado (`keydown` para a tecla `Esc`).
-  - **Validação Nativa de Formulários**: Verificação de inputs em tempo real, exibição de mensagens de erro customizadas e controle dinâmico do estado do botão de envio.
+  - **Classes e Instanciação**: `Card`, `FormValidator`, `Section`, `Popup`, `UserInfo` e `Api`.
+  - **Herança**: `PopupWithImage`, `PopupWithForm` e `PopupWithConfirmation` estendendo `Popup`.
+  - **Encapsulamento**: métodos públicos e privados, com responsabilidades bem separadas.
+  - **Módulos ES6**: arquitetura modular com `import` e `export`.
+  - **Manipulação Dinâmica do DOM**: criação, renderização, adição e exclusão de elementos.
+  - **Gerenciamento de Eventos**: `click`, `submit`, `input` e `keydown`.
+  - **Assincronicidade**: Promises, `fetch` e consumo de API REST.
 
 - **Metodologia BEM (Block, Element, Modifier)**:
   - Arquitetura CSS limpa, escalável e organizada na pasta `blocks/`.
 
 - **Ferramentas de Desenvolvimento & Versionamento**:
-  - **Git & GitHub**: Controle de versão, histórico de commits estruturados por etapas do projeto e deploy contínuo via GitHub Pages.
-
+  - **Git & GitHub**: controle de versão, commits estruturados por etapas e deploy via GitHub Pages.
 
 ## 📁 Estrutura de Pastas
 
 ```text
-├── blocks/          # Estilos CSS organizados por blocos (Metodologia BEM)
-├── images/          # Imagens, ícones e placeholders do projeto
-├── scripts/         # Arquivos JavaScript (index.js)
-├── index.html       # Arquivo principal da estrutura HTML
-└── README.md        # Documentação do projeto
-
+├── blocks/                         # Estilos CSS organizados por blocos (BEM)
+├── components/                     # Classes e módulos da aplicação
+│   ├── Api.js
+│   ├── Card.js
+│   ├── FormValidator.js
+│   ├── Popup.js
+│   ├── PopupWithConfirmation.js
+│   ├── PopupWithForm.js
+│   ├── PopupWithImage.js
+│   ├── Section.js
+│   └── UserInfo.js
+├── images/                         # Imagens, ícones e placeholders
+├── pages/                          # Ponto de entrada (index.js) e estilos (index.css)
+├── index.html                      # Estrutura HTML principal
+└── README.md                       # Documentação do projeto
 ```
 
 ## 🌐 Link de Acesso
 
-Você pode acessar a aplicação em funcionamento através do link do GitHub Pages:
+Você pode acessar a aplicação em funcionamento através do GitHub Pages:
 🔗 [Visualizar o Projeto Online (GitHub Pages)](https://naomimoon6.github.io/web_project_around_pt/)
 
 ---

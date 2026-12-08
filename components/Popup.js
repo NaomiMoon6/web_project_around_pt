@@ -2,6 +2,8 @@ export class Popup {
   constructor(popupSelector) {
     this._popup = document.querySelector(popupSelector);
     this._closeButton = this._popup.querySelector(".popup__close");
+    this._submitButton = this._popup.querySelector(".popup__button"); // null in the image popup
+    this._submitButtonText = this._submitButton?.textContent;
     this._handleEscClose = this._handleEscClose.bind(this);
   }
 
@@ -13,6 +15,13 @@ export class Popup {
   close() {
     this._popup.classList.remove("popup_is-opened");
     document.removeEventListener("keydown", this._handleEscClose);
+  }
+
+  renderLoading(isLoading, loadingText = "Salvando...") {
+    if (!this._submitButton) return;
+    this._submitButton.textContent = isLoading
+      ? loadingText
+      : this._submitButtonText;
   }
 
   _handleEscClose(evt) {
